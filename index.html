@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data:; base-uri 'self'; form-action 'none';" />
+  <title>ICSS Smart Links — Public Directory</title>
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body data-page="portal">
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="12" r="9.5" stroke="#d9b86c" stroke-width="1.5" />
+            <ellipse cx="12" cy="12" rx="4.2" ry="9.5" stroke="#d9b86c" stroke-width="1.2" />
+            <line x1="2.8" y1="12" x2="21.2" y2="12" stroke="#d9b86c" stroke-width="1.2" />
+            <path d="M10 15L14.5 9" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1 data-i18n="portalTitle">ICSS Smart Links</h1>
+          <p data-i18n="headerSubtitle">International Center for Strategic Studies — Public Short Links</p>
+        </div>
+      </a>
+
+      <nav class="header-controls" aria-label="Primary navigation">
+        <a class="nav-link active" href="index.html" data-i18n="navPortal">Published Links</a>
+        <a class="nav-link" href="generator.html" data-i18n="navGenerator">URL Generator</a>
+        <button type="button" class="icon-btn" id="langToggleBtn" aria-label="Switch interface language">
+          <span id="langToggleLabel">العربية</span>
+        </button>
+        <button type="button" class="icon-btn" id="themeToggleBtn" aria-label="Toggle color theme">
+          <span id="themeToggleIcon" aria-hidden="true">☾</span>
+          <span id="themeToggleLabel">Dark</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-container">
+    <section class="card">
+      <div class="section-head">
+        <div>
+          <h2 data-i18n="portalHeading">Published Short Links Directory</h2>
+          <p data-i18n="portalDesc">Verified static redirect links for ICSS articles, studies, workshops, and publications.</p>
+        </div>
+        <div class="head-actions">
+          <a class="btn-primary" href="generator.html" data-i18n="openGeneratorBtn">Open Smart URL Generator</a>
+        </div>
+      </div>
+
+      <div class="portal-toolbar">
+        <div class="portal-search">
+          <input
+            type="search"
+            id="portalSearchInput"
+            class="text-input"
+            autocomplete="off"
+            data-i18n-placeholder="portalSearchPlaceholder"
+            placeholder="Filter by short name, title, or URL..."
+          />
+        </div>
+        <span class="meta-chip" id="portalRegistryStatus"></span>
+      </div>
+
+      <div class="links-grid" id="portalLinksGrid"></div>
+      <div class="alert-banner warning hidden" id="portalEmptyBanner"></div>
+    </section>
+
+    <section class="card">
+      <div class="section-head">
+        <div>
+          <h2 data-i18n="portalAboutHeading">How Public Redirects Work</h2>
+          <p data-i18n="portalAboutDesc">Each short link maps to a static redirect directory hosted on GitHub Pages (or custom domain https://go.icss.ae/) with zero database or local server dependency.</p>
+        </div>
+      </div>
+      <div class="notice-box" role="note">
+        <span data-i18n="socialNote">Social media preview crawlers do not always follow HTML redirects. Published redirect pages include optional Open Graph metadata for cleaner sharing cards across Facebook, LinkedIn, X, WhatsApp, and Telegram.</span>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span data-i18n="footerLeft">ICSS Smart URL Shortener — Static GitHub Pages Architecture, Zero Tracking, Zero Secrets</span>
+    <span data-i18n="footerTarget">Official Destination Domain: https://icss.ae/</span>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="assets/script.js"></script>
+</body>
+</html>

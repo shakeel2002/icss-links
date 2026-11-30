@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data:; connect-src 'self' https:; base-uri 'self'; form-action 'none';" />
+  <title>ICSS Smart URL Generator — GitHub Pages</title>
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body data-page="generator">
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="12" r="9.5" stroke="#d9b86c" stroke-width="1.5" />
+            <ellipse cx="12" cy="12" rx="4.2" ry="9.5" stroke="#d9b86c" stroke-width="1.2" />
+            <line x1="2.8" y1="12" x2="21.2" y2="12" stroke="#d9b86c" stroke-width="1.2" />
+            <path d="M10 15L14.5 9" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1 data-i18n="genTitle">ICSS Smart URL Generator</h1>
+          <p data-i18n="genSubtitle">Static GitHub Pages Short Link &amp; Redirect Builder</p>
+        </div>
+      </a>
+
+      <nav class="header-controls" aria-label="Primary navigation">
+        <a class="nav-link" href="index.html" data-i18n="navPortal">Published Links</a>
+        <a class="nav-link active" href="generator.html" data-i18n="navGenerator">URL Generator</a>
+        <button type="button" class="icon-btn" id="langToggleBtn" aria-label="Switch interface language">
+          <span id="langToggleLabel">العربية</span>
+        </button>
+        <button type="button" class="icon-btn" id="themeToggleBtn" aria-label="Toggle color theme">
+          <span id="themeToggleIcon" aria-hidden="true">☾</span>
+          <span id="themeToggleLabel">Dark</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-container">
+    <!-- Input Card -->
+    <section class="card" aria-labelledby="formHeading">
+      <div class="section-head">
+        <div>
+          <h2 id="formHeading" data-i18n="formHeading">Generate Meaningful Short Links</h2>
+          <p data-i18n="formDesc">Paste HTTPS icss.ae article URLs, refine the suggested short names, and prepare static GitHub Pages redirect files.</p>
+        </div>
+        <div class="head-actions">
+          <button type="button" class="sample-btn" id="loadSampleBtn" data-i18n="loadSample">Load Example</button>
+        </div>
+      </div>
+
+      <div class="input-grid">
+        <!-- English Inputs -->
+        <div class="lang-group">
+          <div class="lang-group-header">
+            <span class="lang-badge" data-i18n="enBadge">English</span>
+            <span class="detected-pill hidden" id="enDetectedPill"></span>
+          </div>
+
+          <div class="field">
+            <div class="field-label-row">
+              <label for="enUrlInput" data-i18n="enUrlLabel">Original English URL</label>
+            </div>
+            <div class="input-wrap">
+              <input
+                type="url"
+                id="enUrlInput"
+                class="text-input has-clear"
+                dir="ltr"
+                autocomplete="off"
+                spellcheck="false"
+                data-i18n-placeholder="enUrlPlaceholder"
+                placeholder="https://icss.ae/digital-media/view/the-role-of-american-institutions..."
+              />
+              <button type="button" class="clear-field-btn hidden" data-clear="enUrlInput" aria-label="Clear English URL">&times;</button>
+            </div>
+            <div class="decoded-preview hidden" id="enDecodedPreview" dir="auto"></div>
+            <div class="field-error hidden" id="enUrlError" role="alert"></div>
+          </div>
+
+          <div class="field">
+            <div class="field-label-row">
+              <label for="enTitleInput" data-i18n="enTitleLabel">Optional English Article Title</label>
+              <span class="optional-tag" data-i18n="optional">Optional</span>
+            </div>
+            <div class="input-wrap">
+              <input
+                type="text"
+                id="enTitleInput"
+                class="text-input has-clear"
+                dir="ltr"
+                autocomplete="off"
+                data-i18n-placeholder="enTitlePlaceholder"
+                placeholder="Used for keyword suggestions &amp; Open Graph preview title..."
+              />
+              <button type="button" class="clear-field-btn hidden" data-clear="enTitleInput" aria-label="Clear English Title">&times;</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Arabic Inputs -->
+        <div class="lang-group">
+          <div class="lang-group-header">
+            <span class="lang-badge" data-i18n="arBadge">Arabic / العربية</span>
+            <span class="detected-pill hidden" id="arDetectedPill"></span>
+          </div>
+
+          <div class="field">
+            <div class="field-label-row">
+              <label for="arUrlInput" data-i18n="arUrlLabel">Original Arabic URL</label>
+            </div>
+            <div class="input-wrap">
+              <input
+                type="url"
+                id="arUrlInput"
+                class="text-input has-clear"
+                dir="ltr"
+                autocomplete="off"
+                spellcheck="false"
+                data-i18n-placeholder="arUrlPlaceholder"
+                placeholder="https://icss.ae/studies/view/..."
+              />
+              <button type="button" class="clear-field-btn hidden" data-clear="arUrlInput" aria-label="Clear Arabic URL">&times;</button>
+            </div>
+            <div class="decoded-preview hidden" id="arDecodedPreview" dir="rtl"></div>
+            <div class="field-error hidden" id="arUrlError" role="alert"></div>
+          </div>
+
+          <div class="field">
+            <div class="field-label-row">
+              <label for="arTitleInput" data-i18n="arTitleLabel">Optional Arabic Article Title</label>
+              <span class="optional-tag" data-i18n="optional">Optional</span>
+            </div>
+            <div class="input-wrap">
+              <input
+                type="text"
+                id="arTitleInput"
+                class="text-input has-clear"
+                dir="rtl"
+                autocomplete="off"
+                data-i18n-placeholder="arTitlePlaceholder"
+                placeholder="أدخل العنوان العربي لاستخراج الكلمات أو بطاقة المشاركة..."
+              />
+              <button type="button" class="clear-field-btn hidden" data-clear="arTitleInput" aria-label="Clear Arabic Title">&times;</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Deployment Base & Existing Registry Loader -->
+      <div class="deploy-config-strip">
+        <div class="field">
+          <div class="field-label-row">
+            <label for="baseUrlInput" data-i18n="baseUrlLabel">Published Site Base URL (GitHub Pages or https://go.icss.ae/)</label>
+            <span class="optional-tag" data-i18n="optional">Optional</span>
+          </div>
+          <input
+            type="url"
+            id="baseUrlInput"
+            class="text-input"
+            dir="ltr"
+            autocomplete="off"
+            spellcheck="false"
+            placeholder="https://username.github.io/icss-links/ or https://go.icss.ae/"
+          />
+          <div class="field-error hidden" id="baseUrlError" role="alert"></div>
+        </div>
+
+        <div class="field">
+          <div class="field-label-row">
+            <label data-i18n="registryLabel">Existing Redirects Registry (Conflict Check)</label>
+            <span class="meta-chip" id="registryCountChip"></span>
+          </div>
+          <label class="file-upload-label" for="registryFileInput">
+            <span data-i18n="loadRegistryBtn">Load local redirects.json</span>
+            <input type="file" id="registryFileInput" class="file-upload-input" accept=".json,application/json" />
+          </label>
+        </div>
+      </div>
+
+      <div class="controls-bar">
+        <div class="length-selector">
+          <span class="length-label" data-i18n="lengthLabel">Short name length:</span>
+          <div class="segmented" role="group" aria-label="Short name word length">
+            <button type="button" class="seg-btn" id="len2Btn" data-length="2" aria-pressed="true" data-i18n="len2">2 words</button>
+            <button type="button" class="seg-btn" id="len3Btn" data-length="3" aria-pressed="false" data-i18n="len3">3 words</button>
+          </div>
+        </div>
+
+        <div class="action-buttons">
+          <button type="button" class="btn-secondary" id="clearAllBtn" data-i18n="clearAll">Clear All</button>
+          <button type="button" class="btn-primary" id="generateBtn">
+            <span data-i18n="generateBtn">Generate Short Links</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="alert-banner hidden" id="globalAlert" role="alert"></div>
+    </section>
+
+    <!-- Generated Suggestions & Status -->
+    <section class="hidden" id="resultsSection" aria-live="polite">
+      <div class="results-grid" id="resultsGrid">
+        <!-- English Result Card -->
+        <article class="result-card hidden" id="enResultCard">
+          <div class="result-card-head">
+            <div class="result-card-title">
+              <span class="lang-badge">EN</span>
+              <h3 data-i18n="enResultsTitle">English Short Link</h3>
+              <span class="status-badge generated" id="enStatusBadge"></span>
+            </div>
+            <span class="meta-chip" id="enSourceMeta"></span>
+          </div>
+
+          <div class="extracted-context hidden" id="enExtractedContext"></div>
+
+          <div class="primary-slug-box">
+            <div class="primary-label-row">
+              <span class="primary-label" data-i18n="primaryLabel">Custom Short Name Editor</span>
+              <button type="button" class="reset-slug-btn hidden" id="enResetSlugBtn" data-i18n="resetSlug">Reset to suggested</button>
+            </div>
+            <div class="slug-editor-row">
+              <div class="domain-input-group">
+                <span class="domain-prefix" id="enDomainPrefix">https://go.icss.ae/</span>
+                <input
+                  type="text"
+                  id="enCustomSlugInput"
+                  class="slug-edit-input"
+                  dir="ltr"
+                  autocomplete="off"
+                  spellcheck="false"
+                  aria-label="Editable English short name"
+                />
+              </div>
+              <button type="button" class="copy-btn" id="enCopyPrimaryBtn" data-i18n="copyLink">Copy Link</button>
+            </div>
+            <div class="full-url-preview" id="enFullUrlPreview"></div>
+          </div>
+
+          <div class="conflict-box hidden" id="enConflictBox" role="alert">
+            <span id="enConflictText"></span>
+            <label class="overwrite-check hidden" id="enOverwriteWrap">
+              <input type="checkbox" id="enOverwriteCheck" />
+              <span data-i18n="confirmOverwrite">Confirm overwrite of existing redirect</span>
+            </label>
+          </div>
+
+          <div class="card-action-row">
+            <button type="button" class="btn-secondary" id="enTestLiveBtn" data-i18n="testLiveBtn">Test Live Link</button>
+            <a class="mini-btn hidden" id="enOpenLiveAnchor" target="_blank" rel="noopener noreferrer" data-i18n="openLiveBtn">Open Public URL</a>
+          </div>
+          <div class="alert-banner hidden" id="enLiveResultBanner"></div>
+
+          <div class="alt-block">
+            <h4 data-i18n="altHeading">Suggested Short Names</h4>
+            <ul class="alt-list" id="enAltList"></ul>
+          </div>
+
+          <div class="notice-box" role="note">
+            <span id="enDeployNotice" data-i18n="undeployedNotice">Local draft only. Deploy generated redirect files to GitHub Pages before sharing publicly.</span>
+          </div>
+        </article>
+
+        <!-- Arabic Result Card -->
+        <article class="result-card hidden" id="arResultCard">
+          <div class="result-card-head">
+            <div class="result-card-title">
+              <span class="lang-badge">AR</span>
+              <h3 data-i18n="arResultsTitle">Arabic Short Link</h3>
+              <span class="status-badge generated" id="arStatusBadge"></span>
+            </div>
+            <span class="meta-chip" id="arSourceMeta"></span>
+          </div>
+
+          <div class="extracted-context hidden" id="arExtractedContext"></div>
+
+          <div class="primary-slug-box">
+            <div class="primary-label-row">
+              <span class="primary-label" data-i18n="primaryLabel">Custom Short Name Editor</span>
+              <button type="button" class="reset-slug-btn hidden" id="arResetSlugBtn" data-i18n="resetSlug">Reset to suggested</button>
+            </div>
+            <div class="slug-editor-row">
+              <div class="domain-input-group">
+                <span class="domain-prefix" id="arDomainPrefix">https://go.icss.ae/</span>
+                <input
+                  type="text"
+                  id="arCustomSlugInput"
+                  class="slug-edit-input is-arabic"
+                  dir="rtl"
+                  autocomplete="off"
+                  spellcheck="false"
+                  aria-label="Editable Arabic short name"
+                />
+              </div>
+              <button type="button" class="copy-btn" id="arCopyPrimaryBtn" data-i18n="copyLink">Copy Link</button>
+            </div>
+            <div class="full-url-preview" id="arFullUrlPreview"></div>
+          </div>
+
+          <div class="conflict-box hidden" id="arConflictBox" role="alert">
+            <span id="arConflictText"></span>
+            <label class="overwrite-check hidden" id="arOverwriteWrap">
+              <input type="checkbox" id="arOverwriteCheck" />
+              <span data-i18n="confirmOverwrite">Confirm overwrite of existing redirect</span>
+            </label>
+          </div>
+
+          <div class="card-action-row">
+            <button type="button" class="btn-secondary" id="arTestLiveBtn" data-i18n="testLiveBtn">Test Live Link</button>
+            <a class="mini-btn hidden" id="arOpenLiveAnchor" target="_blank" rel="noopener noreferrer" data-i18n="openLiveBtn">Open Public URL</a>
+          </div>
+          <div class="alert-banner hidden" id="arLiveResultBanner"></div>
+
+          <div class="alt-block">
+            <h4 data-i18n="altHeading">Suggested Short Names</h4>
+            <ul class="alt-list" id="arAltList"></ul>
+          </div>
+
+          <div class="notice-box" role="note">
+            <span id="arDeployNotice" data-i18n="undeployedNotice">Local draft only. Deploy generated redirect files to GitHub Pages before sharing publicly.</span>
+          </div>
+        </article>
+      </div>
+
+      <!-- Generate & Export Static Redirect Files -->
+      <section class="card" style="margin-top: 1.25rem;" aria-labelledby="redirectBuilderHeading">
+        <div class="section-head">
+          <div>
+            <h2 id="redirectBuilderHeading" data-i18n="builderHeading">Static GitHub Pages Redirect Files</h2>
+            <p data-i18n="builderDesc">Generate static &lt;short-name&gt;/index.html redirect pages and updated redirects.json, then export them to commit to GitHub.</p>
+          </div>
+          <div class="head-actions">
+            <button type="button" class="btn-gold" id="generateRedirectsBtn" data-i18n="generateRedirectsBtn">Generate Redirect Files</button>
+            <button type="button" class="btn-primary" id="exportRedirectsBtn" disabled data-i18n="exportRedirectsBtn">Export Redirect Files (.zip)</button>
+          </div>
+        </div>
+
+        <div class="alert-banner hidden" id="builderAlert" role="alert"></div>
+
+        <div class="hidden" id="generatedPackageArea">
+          <div class="package-bar">
+            <span class="meta-chip" id="packageSummaryChip"></span>
+            <div class="head-actions">
+              <button type="button" class="mini-btn" id="downloadRegistryBtn" data-i18n="downloadRegistryBtn">Download redirects.json</button>
+              <button type="button" class="mini-btn" id="copyRegistryBtn" data-i18n="copyRegistryBtn">Copy redirects.json</button>
+            </div>
+          </div>
+
+          <div class="file-preview-list" id="filePreviewList"></div>
+        </div>
+      </section>
+    </section>
+
+    <!-- Deployment Instructions -->
+    <section class="card" aria-labelledby="deployGuideHeading">
+      <div class="section-head">
+        <div>
+          <h2 id="deployGuideHeading" data-i18n="deployGuideHeading">GitHub Pages Deployment &amp; Custom Domain Instructions</h2>
+          <p data-i18n="deployGuideDesc">Publish generated redirect folders without exposing any credentials or tokens in the browser.</p>
+        </div>
+      </div>
+
+      <ol class="steps-list" id="deployStepsList">
+        <li data-i18n="step1">Click Generate Redirect Files, then click Export Redirect Files (.zip) to download the redirect folders and updated redirects.json.</li>
+        <li data-i18n="step2">Extract the ZIP into the root of your GitHub repository (keeping folders such as gulf-policy/index.html and سياسة-الخليج/index.html alongside redirects.json).</li>
+        <li data-i18n="step3">Commit and push to main (or upload via GitHub's authenticated web UI). GitHub Actions (.github/workflows/deploy.yml) automatically deploys to GitHub Pages.</li>
+        <li data-i18n="step4">Once deployed, enter your GitHub Pages URL (or https://go.icss.ae/) above and click Test Live Link to verify the public redirect.</li>
+        <li data-i18n="step5">For custom domain https://go.icss.ae/: verify domain ownership via DNS TXT in GitHub Settings → Pages, add a DNS CNAME for go pointing to &lt;username&gt;.github.io, set go.icss.ae in Repository Settings → Pages, and enable Enforce HTTPS.</li>
+      </ol>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span data-i18n="footerLeft">ICSS Smart URL Shortener — Static GitHub Pages Architecture, Zero Tracking, Zero Secrets</span>
+    <span data-i18n="footerTarget">Official Destination Domain: https://icss.ae/</span>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="assets/script.js"></script>
+</body>
+</html>
