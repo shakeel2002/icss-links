@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data:; connect-src 'self' https:; base-uri 'self'; form-action 'none';" />
-  <title>ICSS Smart URL Generator — GitHub Pages</title>
+  <title>Short Link Generator — GitHub Pages</title>
   <link rel="stylesheet" href="assets/style.css" />
 </head>
 <body data-page="generator">
@@ -20,7 +20,7 @@
           </svg>
         </div>
         <div class="brand-text">
-          <h1 data-i18n="genTitle">ICSS Smart URL Generator</h1>
+          <h1 data-i18n="genTitle">Short Link Generator</h1>
           <p data-i18n="genSubtitle">Static GitHub Pages Short Link &amp; Redirect Builder</p>
         </div>
       </a>
@@ -45,7 +45,7 @@
       <div class="section-head">
         <div>
           <h2 id="formHeading" data-i18n="formHeading">Generate Meaningful Short Links</h2>
-          <p data-i18n="formDesc">Paste HTTPS icss.ae article URLs, refine the suggested short names, and prepare static GitHub Pages redirect files.</p>
+          <p data-i18n="formDesc">Paste HTTPS article URLs, refine the suggested short names, and prepare static GitHub Pages redirect files.</p>
         </div>
         <div class="head-actions">
           <button type="button" class="sample-btn" id="loadSampleBtn" data-i18n="loadSample">Load Example</button>
@@ -73,7 +73,7 @@
                 autocomplete="off"
                 spellcheck="false"
                 data-i18n-placeholder="enUrlPlaceholder"
-                placeholder="https://icss.ae/digital-media/view/the-role-of-american-institutions..."
+                placeholder="https://example.com/articles/the-role-of-american-institutions..."
               />
               <button type="button" class="clear-field-btn hidden" data-clear="enUrlInput" aria-label="Clear English URL">&times;</button>
             </div>
@@ -121,7 +121,7 @@
                 autocomplete="off"
                 spellcheck="false"
                 data-i18n-placeholder="arUrlPlaceholder"
-                placeholder="https://icss.ae/studies/view/..."
+                placeholder="https://example.com/studies/..."
               />
               <button type="button" class="clear-field-btn hidden" data-clear="arUrlInput" aria-label="Clear Arabic URL">&times;</button>
             </div>
@@ -154,7 +154,7 @@
       <div class="deploy-config-strip">
         <div class="field">
           <div class="field-label-row">
-            <label for="baseUrlInput" data-i18n="baseUrlLabel">Published Site Base URL (GitHub Pages or https://go.icss.ae/)</label>
+            <label for="baseUrlInput" data-i18n="baseUrlLabel">Published Site Base URL (GitHub Pages or Custom Domain)</label>
             <span class="optional-tag" data-i18n="optional">Optional</span>
           </div>
           <input
@@ -164,7 +164,7 @@
             dir="ltr"
             autocomplete="off"
             spellcheck="false"
-            placeholder="https://username.github.io/icss-links/ or https://go.icss.ae/"
+            placeholder="https://username.github.io/short-links/ or https://go.example.com/"
           />
           <div class="field-error hidden" id="baseUrlError" role="alert"></div>
         </div>
@@ -224,7 +224,7 @@
             </div>
             <div class="slug-editor-row">
               <div class="domain-input-group">
-                <span class="domain-prefix" id="enDomainPrefix">https://go.icss.ae/</span>
+                <span class="domain-prefix" id="enDomainPrefix">https://short.link/</span>
                 <input
                   type="text"
                   id="enCustomSlugInput"
@@ -284,7 +284,7 @@
             </div>
             <div class="slug-editor-row">
               <div class="domain-input-group">
-                <span class="domain-prefix" id="arDomainPrefix">https://go.icss.ae/</span>
+                <span class="domain-prefix" id="arDomainPrefix">https://short.link/</span>
                 <input
                   type="text"
                   id="arCustomSlugInput"
@@ -367,15 +367,15 @@
         <li data-i18n="step1">Click Generate Redirect Files, then click Export Redirect Files (.zip) to download the redirect folders and updated redirects.json.</li>
         <li data-i18n="step2">Extract the ZIP into the root of your GitHub repository (keeping folders such as gulf-policy/index.html and سياسة-الخليج/index.html alongside redirects.json).</li>
         <li data-i18n="step3">Commit and push to main (or upload via GitHub's authenticated web UI). GitHub Actions (.github/workflows/deploy.yml) automatically deploys to GitHub Pages.</li>
-        <li data-i18n="step4">Once deployed, enter your GitHub Pages URL (or https://go.icss.ae/) above and click Test Live Link to verify the public redirect.</li>
-        <li data-i18n="step5">For custom domain https://go.icss.ae/: verify domain ownership via DNS TXT in GitHub Settings → Pages, add a DNS CNAME for go pointing to &lt;username&gt;.github.io, set go.icss.ae in Repository Settings → Pages, and enable Enforce HTTPS.</li>
+        <li data-i18n="step4">Once deployed, enter your GitHub Pages URL (or custom domain) above and click Test Live Link to verify the public redirect.</li>
+        <li data-i18n="step5">For a custom domain (e.g., https://go.example.com/): verify domain ownership via DNS TXT in GitHub Settings → Pages, add a DNS CNAME pointing to &lt;username&gt;.github.io, save your custom domain in Repository Settings → Pages, and enable Enforce HTTPS.</li>
       </ol>
     </section>
   </main>
 
   <footer class="site-footer">
-    <span data-i18n="footerLeft">ICSS Smart URL Shortener — Static GitHub Pages Architecture, Zero Tracking, Zero Secrets</span>
-    <span data-i18n="footerTarget">Official Destination Domain: https://icss.ae/</span>
+    <span data-i18n="footerLeft">Short Link — Static GitHub Pages Architecture, Zero Tracking, Zero Secrets</span>
+    <span data-i18n="footerTarget">HTTPS Destination Validation • Static Redirects</span>
   </footer>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>

@@ -6,22 +6,22 @@
      ========================================================================= */
   const DEFAULT_REGISTRY = {
     schemaVersion: 1,
-    organization: "International Center for Strategic Studies (ICSS)",
-    customDomain: "https://go.icss.ae",
+    organization: "Short Link",
+    customDomain: "https://short.link",
     links: [
       {
         slug: "gulf-policy",
         lang: "en",
-        target: "https://icss.ae/digital-media/view/the-role-of-american-institutions-and-research-centers-in-policymaking-regarding-the-arabian-gulf",
+        target: "https://example.com/articles/the-role-of-american-institutions-and-research-centers-in-policymaking-regarding-the-arabian-gulf",
         title: "The Role of American Institutions and Research Centers in Policymaking Regarding the Arabian Gulf",
-        description: "ICSS Digital Media publication on U.S. institutions and policymaking regarding the Arabian Gulf."
+        description: "Sample English short link redirect page."
       },
       {
         slug: "سياسة-الخليج",
         lang: "ar",
-        target: "https://icss.ae/",
-        title: "سياسة الخليج — المركز الدولي للدراسات الاستراتيجية",
-        description: "نموذج رابط مختصر عربي — يمكن استبدال رابط الوجهة برابط المقال العربي الفعلي عبر أداة التوليد."
+        target: "https://example.com/",
+        title: "سياسة الخليج — الرابط المختصر",
+        description: "نموذج رابط مختصر عربي — استبدل رابط الوجهة برابط المقال الفعلي عبر أداة التوليد."
       }
     ]
   };
@@ -78,9 +78,9 @@
      ========================================================================= */
   const I18N = {
     en: {
-      portalTitle: "ICSS Smart Links",
-      headerSubtitle: "International Center for Strategic Studies — Public Short Links",
-      genTitle: "ICSS Smart URL Generator",
+      portalTitle: "Short Link",
+      headerSubtitle: "Smart Short Links — Public Directory",
+      genTitle: "Short Link Generator",
       genSubtitle: "Static GitHub Pages Short Link & Redirect Builder",
       navPortal: "Published Links",
       navGenerator: "URL Generator",
@@ -88,18 +88,18 @@
       themeDark: "Dark",
       themeLight: "Light",
       portalHeading: "Published Short Links Directory",
-      portalDesc: "Verified static redirect links for ICSS articles, studies, workshops, and publications.",
+      portalDesc: "Verified static redirect links for articles, studies, workshops, and publications.",
       openGeneratorBtn: "Open Smart URL Generator",
       portalSearchPlaceholder: "Filter by short name, title, or URL...",
       portalAboutHeading: "How Public Redirects Work",
-      portalAboutDesc: "Each short link maps to a static redirect directory hosted on GitHub Pages (or custom domain https://go.icss.ae/) with zero database or local server dependency.",
+      portalAboutDesc: "Each short link maps to a static redirect directory hosted on GitHub Pages (or your custom domain) with zero database or local server dependency.",
       socialNote: "Social media preview crawlers do not always follow HTML redirects. Published redirect pages include optional Open Graph metadata for cleaner sharing cards across Facebook, LinkedIn, X, WhatsApp, and Telegram.",
       portalEmpty: "No matching published short links found.",
       portalRegistryLive: "Live registry: {n} links",
       portalRegistryOffline: "Offline preview registry: {n} links",
       openLink: "Open Link",
       formHeading: "Generate Meaningful Short Links",
-      formDesc: "Paste HTTPS icss.ae article URLs, refine the suggested short names, and prepare static GitHub Pages redirect files.",
+      formDesc: "Paste HTTPS article URLs, refine the suggested short names, and prepare static GitHub Pages redirect files.",
       loadSample: "Load Example",
       enBadge: "English",
       arBadge: "Arabic / العربية",
@@ -108,11 +108,11 @@
       enTitleLabel: "Optional English Article Title",
       arTitleLabel: "Optional Arabic Article Title",
       optional: "Optional",
-      enUrlPlaceholder: "https://icss.ae/digital-media/view/the-role-of-american-institutions...",
-      arUrlPlaceholder: "https://icss.ae/studies/view/...",
+      enUrlPlaceholder: "https://example.com/articles/the-role-of-american-institutions...",
+      arUrlPlaceholder: "https://example.com/studies/...",
       enTitlePlaceholder: "Used for keyword suggestions & Open Graph preview title...",
       arTitlePlaceholder: "أدخل العنوان العربي لاستخراج الكلمات أو بطاقة المشاركة...",
-      baseUrlLabel: "Published Site Base URL (GitHub Pages or https://go.icss.ae/)",
+      baseUrlLabel: "Published Site Base URL (GitHub Pages or Custom Domain)",
       registryLabel: "Existing Redirects Registry (Conflict Check)",
       loadRegistryBtn: "Load local redirects.json",
       registryLoadedChip: "{n} existing links",
@@ -135,7 +135,7 @@
       undeployedNotice: "Local draft only. Deploy generated redirect files to GitHub Pages before sharing publicly.",
       readyNotice: "Redirect files prepared locally. Commit and deploy to GitHub Pages to activate this public link.",
       publishedNotice: "Slug exists in the loaded published registry. Test live link to confirm reachability.",
-      verifiedNotice: "Public link verified live and confirmed redirecting to the expected ICSS destination.",
+      verifiedNotice: "Public link verified live and confirmed redirecting to the expected destination.",
       failedNotice: "Live redirect check failed or destination mismatch. Verify deployment and URL.",
       builderHeading: "Static GitHub Pages Redirect Files",
       builderDesc: "Generate static <short-name>/index.html redirect pages and updated redirects.json, then export them to commit to GitHub.",
@@ -150,10 +150,10 @@
       step1: "Click Generate Redirect Files, then click Export Redirect Files (.zip) to download the redirect folders and updated redirects.json.",
       step2: "Extract the ZIP into the root of your GitHub repository (keeping folders such as gulf-policy/index.html and سياسة-الخليج/index.html alongside redirects.json).",
       step3: "Commit and push to main (or upload via GitHub's authenticated web UI). GitHub Actions (.github/workflows/deploy.yml) automatically deploys to GitHub Pages.",
-      step4: "Once deployed, enter your GitHub Pages URL (or https://go.icss.ae/) above and click Test Live Link to verify the public redirect.",
-      step5: "For custom domain https://go.icss.ae/: verify domain ownership via DNS TXT in GitHub Settings → Pages, add a DNS CNAME for go pointing to <username>.github.io, set go.icss.ae in Repository Settings → Pages, and enable Enforce HTTPS.",
-      footerLeft: "ICSS Smart URL Shortener — Static GitHub Pages Architecture, Zero Tracking, Zero Secrets",
-      footerTarget: "Official Destination Domain: https://icss.ae/",
+      step4: "Once deployed, enter your GitHub Pages URL (or custom domain) above and click Test Live Link to verify the public redirect.",
+      step5: "For a custom domain (e.g., https://go.example.com/): verify domain ownership via DNS TXT in GitHub Settings → Pages, add a DNS CNAME pointing to <username>.github.io, save your custom domain in Repository Settings → Pages, and enable Enforce HTTPS.",
+      footerLeft: "Short Link — Static GitHub Pages Architecture, Zero Tracking, Zero Secrets",
+      footerTarget: "HTTPS Destination Validation • Static Redirects",
       statusGenerated: "Generated",
       statusReady: "Ready to Deploy",
       statusPublished: "Published",
@@ -168,22 +168,22 @@
       detectedEn: "Detected: English",
       detectedAr: "Detected: Arabic",
       detectedMixed: "Detected: Mixed",
-      errInvalidDomain: "Destination URL must belong to an approved icss.ae domain.",
-      errRequireHttps: "Security policy requires HTTPS destination URLs (https://icss.ae/...).",
+      errInvalidDomain: "Please enter a valid public domain URL (e.g., https://example.com/...).",
+      errRequireHttps: "Security policy requires HTTPS destination URLs (https://...).",
       errMalformedUrl: "The URL format appears invalid. Please check and try again.",
       errNoSlug: "No article title was found in this URL path. Enter a title manually in the Optional Title field.",
-      errNothingToGenerate: "Please enter at least one HTTPS icss.ae URL.",
-      errNeedTargetUrl: "An original icss.ae destination URL is required to build a redirect file (do not invent URLs).",
+      errNothingToGenerate: "Please enter at least one HTTPS URL.",
+      errNeedTargetUrl: "An original HTTPS destination URL is required to build a redirect file.",
       errReservedSlug: "This short name is a reserved system path or invalid filename. Please choose another name.",
       errDuplicateEnAr: "English and Arabic short names cannot be identical.",
       errConflictExists: "Conflict: \"{slug}\" already redirects to {target}.",
       errOverwriteRequired: "Resolve or confirm overwrite for conflicting short names before generating redirect files.",
-      errInvalidBaseUrl: "Base URL must start with https:// (e.g. https://username.github.io/icss-links/ or https://go.icss.ae/).",
+      errInvalidBaseUrl: "Base URL must start with https:// (e.g. https://username.github.io/short-links/ or https://go.example.com/).",
       errInvalidRegistryFile: "Invalid redirects.json format. Expected an object with a links array.",
-      errNoBaseForTest: "Enter your deployed https:// GitHub Pages or https://go.icss.ae/ URL above before testing a live link.",
+      errNoBaseForTest: "Enter your deployed https:// GitHub Pages or custom domain URL above before testing a live link.",
       liveTesting: "Testing live link...",
-      liveVerifiedMsg: "Verified (HTTP {status}): Public page redirects to the expected ICSS URL.",
-      liveMismatchMsg: "Failed: Public page loaded but does not point to the expected ICSS URL.",
+      liveVerifiedMsg: "Verified (HTTP {status}): Public page redirects to the expected URL.",
+      liveMismatchMsg: "Failed: Public page loaded but does not point to the expected URL.",
       liveNotFoundMsg: "Failed (HTTP {status}): Short link is not deployed at this base URL yet.",
       liveCorsNotice: "Cross-origin browser security (CORS) blocked automated inspection. Use 'Open Public URL' to test the live redirect directly in a new tab.",
       packageSummary: "{files} redirect file(s) + redirects.json ready for deployment",
@@ -191,13 +191,13 @@
       toastCopyFallback: "Unable to access clipboard automatically. Please copy manually.",
       toastCleared: "All fields cleared.",
       toastEmptySlug: "Please enter a valid short name first.",
-      toastExported: "Exported icss-redirect-bundle.zip.",
+      toastExported: "Exported short-link-bundle.zip.",
       toastRegistryLoaded: "Loaded {n} existing redirects from file."
     },
     ar: {
-      portalTitle: "روابط ICSS الذكية",
-      headerSubtitle: "المركز الدولي للدراسات الاستراتيجية — دليل الروابط المختصرة",
-      genTitle: "مولّد الروابط المختصرة الذكي — ICSS",
+      portalTitle: "الرابط المختصر",
+      headerSubtitle: "الروابط المختصرة الذكية — الدليل العام",
+      genTitle: "مولّد الروابط المختصرة الذكي",
       genSubtitle: "منشئ الروابط المختصرة وملفات التحويل الثابتة لـ GitHub Pages",
       navPortal: "الروابط المنشورة",
       navGenerator: "مولّد الروابط",
@@ -205,18 +205,18 @@
       themeDark: "داكن",
       themeLight: "فاتح",
       portalHeading: "دليل الروابط المختصرة المنشورة",
-      portalDesc: "روابط تحويل ثابتة وموثقة لمقالات ودراسات وورش عمل وإصدارات المركز.",
+      portalDesc: "روابط تحويل ثابتة وموثقة للمقالات والدراسات وورش العمل والإصدارات.",
       openGeneratorBtn: "فتح مولّد الروابط الذكي",
       portalSearchPlaceholder: "ابحث بالاسم المختصر أو العنوان أو الرابط...",
       portalAboutHeading: "آلية عمل الروابط العامة",
-      portalAboutDesc: "يرتبط كل اسم مختصر بمجلد تحويل ثابت مستضاف على GitHub Pages (أو النطاق المخصص https://go.icss.ae/) دون الحاجة لقاعدة بيانات أو خادم محلي.",
+      portalAboutDesc: "يرتبط كل اسم مختصر بمجلد تحويل ثابت مستضاف على GitHub Pages (أو نطاقك المخصص) دون الحاجة لقاعدة بيانات أو خادم محلي.",
       socialNote: "لا تتبع جميع زواحف منصات التواصل التحويلات البرمجية دائماً، لذا تتضمن صفحات التحويل بيانات Open Graph اختيارية لتحسين معاينة المشاركة على فيسبوك ولينكدإن وإكس وواتساب وتيليجرام.",
       portalEmpty: "لم يتم العثور على روابط مطابقة.",
       portalRegistryLive: "السجل المباشر: {n} رابط",
       portalRegistryOffline: "سجل المعاينة المحلي: {n} رابط",
       openLink: "فتح الرابط",
       formHeading: "إنشاء روابط مختصرة ذات معنى",
-      formDesc: "الصق روابط icss.ae الآمنة (HTTPS)، وعدّل الأسماء المقترحة، وجهّز ملفات التحويل الثابتة للنشر على GitHub Pages.",
+      formDesc: "الصق روابط HTTPS، وعدّل الأسماء المقترحة، وجهّز ملفات التحويل الثابتة للنشر على GitHub Pages.",
       loadSample: "تحميل مثال",
       enBadge: "الإنجليزية / English",
       arBadge: "العربية",
@@ -225,11 +225,11 @@
       enTitleLabel: "عنوان المقال الإنجليزي الاختياري",
       arTitleLabel: "عنوان المقال العربي الاختياري",
       optional: "اختياري",
-      enUrlPlaceholder: "https://icss.ae/digital-media/view/the-role-of-american-institutions...",
-      arUrlPlaceholder: "https://icss.ae/studies/view/...",
+      enUrlPlaceholder: "https://example.com/articles/the-role-of-american-institutions...",
+      arUrlPlaceholder: "https://example.com/studies/...",
       enTitlePlaceholder: "يُستخدم لاقتراح الكلمات وعنوان معاينة المشاركة...",
       arTitlePlaceholder: "أدخل العنوان العربي لاستخراج الكلمات أو بطاقة المشاركة...",
-      baseUrlLabel: "رابط الموقع المنشور (GitHub Pages أو https://go.icss.ae/)",
+      baseUrlLabel: "رابط الموقع المنشور (GitHub Pages أو النطاق المخصص)",
       registryLabel: "سجل التحويلات الحالي (فحص التعارضات)",
       loadRegistryBtn: "تحميل ملف redirects.json محلي",
       registryLoadedChip: "{n} رابط مسجل",
@@ -252,7 +252,7 @@
       undeployedNotice: "مسودة محلية فقط. يجب نشر ملفات التحويل على GitHub Pages قبل المشاركة العامة.",
       readyNotice: "تم تجهيز ملفات التحويل محلياً. قم برفعها ونشرها على GitHub Pages لتفعيل الرابط العام.",
       publishedNotice: "الاسم المختصر موجود في السجل المنشور. استخدم اختبار الرابط المباشر للتحقق.",
-      verifiedNotice: "تم التحقق من الرابط العام وتأكيد تحويله إلى صفحة icss.ae المطلوبة.",
+      verifiedNotice: "تم التحقق من الرابط العام وتأكيد تحويله إلى الوجهة المطلوبة.",
       failedNotice: "فشل اختبار الرابط المباشر أو عدم تطابق الوجهة. تحقق من النشر والرابط.",
       builderHeading: "ملفات التحويل الثابتة لـ GitHub Pages",
       builderDesc: "أنشئ صفحات التحويل <short-name>/index.html وملف redirects.json المحدّث ثم صدّرها لرفعها إلى GitHub.",
@@ -267,10 +267,10 @@
       step1: "انقر على «توليد ملفات التحويل»، ثم انقر على «تصدير ملفات التحويل (.zip)» لتنزيل مجلدات التحويل وملف redirects.json المحدّث.",
       step2: "فك ضغط الحزمة داخل المجلد الرئيسي لمستودع GitHub (مع الحفاظ على المجلدات مثل gulf-policy/index.html و سياسة-الخليج/index.html بجانب redirects.json).",
       step3: "اعمل Commit و Push إلى فرع main (أو ارفع الملفات عبر واجهة GitHub الموثقة). سيتولى GitHub Actions النشر تلقائياً.",
-      step4: "بعد اكتمال النشر، أدخل رابط GitHub Pages (أو https://go.icss.ae/) أعلاه وانقر على «اختبار الرابط المباشر» للتحقق من التحويل.",
-      step5: "لإعداد النطاق المخصص https://go.icss.ae/: وثّق ملكية النطاق عبر سجل DNS TXT من إعدادات GitHub Pages، ثم أضف سجل CNAME للنطاق الفرعي go يشير إلى <username>.github.io، وفعّل خيار Enforce HTTPS.",
-      footerLeft: "مولّد روابط ICSS الذكي — بنية ثابتة على GitHub Pages دون تتبع أو أسرار",
-      footerTarget: "نطاق الوجهة الرسمي: https://icss.ae/",
+      step4: "بعد اكتمال النشر، أدخل رابط GitHub Pages (أو نطاقك المخصص) أعلاه وانقر على «اختبار الرابط المباشر» للتحقق من التحويل.",
+      step5: "لإعداد نطاق مخصص (مثل https://go.example.com/): وثّق ملكية النطاق عبر سجل DNS TXT من إعدادات GitHub Pages، ثم أضف سجل CNAME يشير إلى <username>.github.io، وفعّل خيار Enforce HTTPS.",
+      footerLeft: "الرابط المختصر — بنية ثابتة على GitHub Pages دون تتبع أو أسرار",
+      footerTarget: "التحقق من روابط HTTPS • تحويلات ثابتة",
       statusGenerated: "تم التوليد",
       statusReady: "جاهز للنشر",
       statusPublished: "منشور",
@@ -285,22 +285,22 @@
       detectedEn: "المحتوى: إنجليزي",
       detectedAr: "المحتوى: عربي",
       detectedMixed: "المحتوى: مختلط",
-      errInvalidDomain: "يجب أن ينتمي رابط الوجهة إلى نطاق icss.ae المعتمد.",
-      errRequireHttps: "تتطلب السياسة الأمنية استخدام روابط HTTPS فقط (https://icss.ae/...).",
+      errInvalidDomain: "يرجى إدخال رابط نطاق عام صالح (مثال: https://example.com/...).",
+      errRequireHttps: "تتطلب السياسة الأمنية استخدام روابط HTTPS فقط (https://...).",
       errMalformedUrl: "صيغة الرابط غير صالحة. يرجى التحقق والمحاولة مرة أخرى.",
       errNoSlug: "لم يتم العثور على عنوان مقال في مسار الرابط. أدخل العنوان يدوياً في حقل العنوان الاختياري.",
-      errNothingToGenerate: "يرجى إدخال رابط HTTPS واحد على الأقل من icss.ae.",
-      errNeedTargetUrl: "يلزم وجود رابط وجهة أصلي من icss.ae لإنشاء ملف تحويل (دون اختراع روابط).",
+      errNothingToGenerate: "يرجى إدخال رابط HTTPS واحد على الأقل.",
+      errNeedTargetUrl: "يلزم وجود رابط وجهة أصلي بصيغة HTTPS لإنشاء ملف تحويل.",
       errReservedSlug: "هذا الاسم المختصر محجوز للنظام أو غير صالح كاسم مجلد. يرجى اختيار اسم آخر.",
       errDuplicateEnAr: "لا يمكن أن يتطابق الاسم المختصر الإنجليزي والعربي.",
       errConflictExists: "تعارض: الاسم \"{slug}\" يحوّل حالياً إلى {target}.",
       errOverwriteRequired: "يرجى تغيير الاسم المتعارض أو تأكيد الاستبدال قبل توليد ملفات التحويل.",
-      errInvalidBaseUrl: "يجب أن يبدأ رابط النشر بـ https:// (مثل https://username.github.io/icss-links/ أو https://go.icss.ae/).",
+      errInvalidBaseUrl: "يجب أن يبدأ رابط النشر بـ https:// (مثل https://username.github.io/short-links/ أو https://go.example.com/).",
       errInvalidRegistryFile: "صيغة ملف redirects.json غير صالحة.",
       errNoBaseForTest: "أدخل رابط الموقع المنشور (https://) أعلاه قبل اختبار الرابط المباشر.",
       liveTesting: "جارٍ اختبار الرابط المباشر...",
-      liveVerifiedMsg: "تم التحقق (HTTP {status}): الصفحة العامة تحوّل إلى رابط ICSS المطلوب.",
-      liveMismatchMsg: "فشل: تم تحميل الصفحة العامة لكنها لا تشير إلى رابط ICSS المتوقع.",
+      liveVerifiedMsg: "تم التحقق (HTTP {status}): الصفحة العامة تحوّل إلى الرابط المطلوب.",
+      liveMismatchMsg: "فشل: تم تحميل الصفحة العامة لكنها لا تشير إلى الرابط المتوقع.",
       liveNotFoundMsg: "فشل (HTTP {status}): الرابط المختصر غير منشور على هذا النطاق بعد.",
       liveCorsNotice: "قيود المتصفح بين النطاقات (CORS) منعت الفحص التلقائي. استخدم \"فتح الرابط العام\" لاختباره مباشرة.",
       packageSummary: "{files} ملف تحويل + redirects.json جاهزة للنشر",
@@ -308,7 +308,7 @@
       toastCopyFallback: "تعذر النسخ التلقائي إلى الحافظة. يرجى النسخ يدوياً.",
       toastCleared: "تم مسح جميع الحقول.",
       toastEmptySlug: "يرجى إدخال اسم مختصر صالح أولاً.",
-      toastExported: "تم تصدير حزمة icss-redirect-bundle.zip.",
+      toastExported: "تم تصدير حزمة short-link-bundle.zip.",
       toastRegistryLoaded: "تم تحميل {n} رابط من الملف."
     }
   };
@@ -786,7 +786,7 @@
     }
 
     if (!/^[a-zA-Z][a-zA-Z0-9+.-]*:\/\//.test(candidate)) {
-      if (/^(www\.)?icss\.ae(\/|$|\?|#)/i.test(candidate) || /^[a-z0-9-]+\.icss\.ae(\/|$|\?|#)/i.test(candidate)) {
+      if (/^[a-z0-9.-]+\.[a-z]{2,}(\/|$|\?|#)/i.test(candidate)) {
         candidate = "https://" + candidate;
       } else {
         return { valid: false, errorKey: "errInvalidDomain" };
@@ -805,8 +805,11 @@
     }
 
     const host = parsed.hostname.toLowerCase();
-    const isIcssDomain = host === "icss.ae" || host.endsWith(".icss.ae");
-    if (!isIcssDomain) {
+    const isPrivateOrLocal =
+      !host.includes(".") ||
+      /^(localhost|127\.|0\.|10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.)/i.test(host) ||
+      host.endsWith(".local");
+    if (isPrivateOrLocal) {
       return { valid: false, errorKey: "errInvalidDomain" };
     }
 
@@ -1390,16 +1393,14 @@
 
     const rawTitle = stripControlAndDangerousChars(options.title) || options.slug.replace(/-/g, " ");
     const safeTitle = escapeHtmlAttr(rawTitle);
-    const siteName = isAr
-      ? "المركز الدولي للدراسات الاستراتيجية (ICSS)"
-      : "International Center for Strategic Studies (ICSS)";
+    const siteName = isAr ? "الرابط المختصر" : "Short Link";
     const desc = stripControlAndDangerousChars(options.description) || (isAr
-      ? "رابط مختصر رسمي صادر عن المركز الدولي للدراسات الاستراتيجية."
-      : "Official short link to an International Center for Strategic Studies (ICSS) publication.");
+      ? "رابط مختصر."
+      : "Official short link.");
     const safeDesc = escapeHtmlAttr(desc);
 
-    const heading = isAr ? "جارٍ التحويل إلى مقال المركز الدولي للدراسات الاستراتيجية…" : "Redirecting to ICSS Article…";
-    const subtext = isAr ? "سيتم نقلك تلقائياً خلال لحظات." : "You are being redirected to the International Center for Strategic Studies (ICSS).";
+    const heading = isAr ? "جارٍ التحويل إلى المقال…" : "Redirecting to Article…";
+    const subtext = isAr ? "سيتم نقلك تلقائياً خلال لحظات." : "You are being redirected automatically.";
     const btnText = isAr ? "الانتقال إلى المقال" : "Continue to Article";
     const destLabel = isAr ? "الوجهة: " : "Destination: ";
 
@@ -1411,7 +1412,7 @@
       '  <meta name="viewport" content="width=device-width, initial-scale=1.0" />',
       '  <meta http-equiv="refresh" content="0; url=' + safeTargetAttr + '" />',
       '  <meta name="robots" content="noindex, nofollow" />',
-      "  <title>" + safeTitle + " — ICSS</title>",
+      "  <title>" + safeTitle + " — Short Link</title>",
       '  <meta property="og:type" content="article" />',
       '  <meta property="og:site_name" content="' + escapeHtmlAttr(siteName) + '" />',
       '  <meta property="og:title" content="' + safeTitle + '" />',
@@ -1765,7 +1766,7 @@
         copyBtn.className = "mini-btn";
         copyBtn.textContent = t.copyLink;
         copyBtn.addEventListener("click", function () {
-          const shareBase = hostedBase || ((state.registry.customDomain || "https://go.icss.ae").replace(/\/+$/, "") + "/");
+          const shareBase = hostedBase || ((state.registry.customDomain || "https://short.link").replace(/\/+$/, "") + "/");
           copyTextWithFallback(shareBase + item.slug + "/", copyBtn);
         });
 
@@ -1884,7 +1885,7 @@
       if (state.baseUrlConfigured && state.baseUrl) {
         return state.baseUrl;
       }
-      return "https://go.icss.ae/";
+      return "https://short.link/";
     }
 
     function updateRegistryChip() {
@@ -2377,8 +2378,8 @@
           target: cardState.targetUrl,
           title: cardState.title || cardState.extractedTitle || slug,
           description: lang === "ar"
-            ? "رابط مختصر صادر عن المركز الدولي للدراسات الاستراتيجية (ICSS)."
-            : "Official short link to an ICSS publication."
+            ? "رابط مختصر."
+            : "Official short link."
         };
 
         const idx = updatedLinks.findIndex(function (item) {
@@ -2392,8 +2393,8 @@
 
       const updatedRegistryObj = {
         schemaVersion: (state.registry && state.registry.schemaVersion) || 1,
-        organization: (state.registry && state.registry.organization) || "International Center for Strategic Studies (ICSS)",
-        customDomain: (state.registry && state.registry.customDomain) || "https://go.icss.ae",
+        organization: (state.registry && state.registry.organization) || "Short Link",
+        customDomain: (state.registry && state.registry.customDomain) || "https://short.link",
         links: updatedLinks
       };
       const registryJson = JSON.stringify(updatedRegistryObj, null, 2) + "\n";
@@ -2616,8 +2617,8 @@
     });
 
     els.loadSampleBtn.addEventListener("click", function () {
-      els.enUrlInput.value = "https://icss.ae/digital-media/view/the-role-of-american-institutions-and-research-centers-in-policymaking-regarding-the-arabian-gulf";
-      els.arUrlInput.value = "https://icss.ae/studies/view/%D8%AF%D9%88%D8%B1-%D8%A7%D9%84%D9%85%D8%A4%D8%B3%D8%B3%D8%A7%D8%AA-%D9%88%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%A3%D8%A8%D8%AD%D8%A7%D8%AB-%D8%A7%D9%84%D8%A3%D9%85%D8%B1%D9%8A%D9%83%D9%8A%D8%A9-%D9%81%D9%8A-%D8%B5%D9%86%D8%B9-%D8%A7%D9%84%D8%B3%D9%8A%D8%A7%D8%B3%D8%A7%D8%AA-%D8%AA%D8%AC%D8%A7%D9%87-%D8%A7%D9%84%D8%AE%D9%84%D9%8A%D8%AC-%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A";
+      els.enUrlInput.value = "https://example.com/articles/the-role-of-american-institutions-and-research-centers-in-policymaking-regarding-the-arabian-gulf";
+      els.arUrlInput.value = "https://example.com/studies/%D8%AF%D9%88%D8%B1-%D8%A7%D9%84%D9%85%D8%A4%D8%B3%D8%B3%D8%A7%D8%AA-%D9%88%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%A3%D8%A8%D8%AD%D8%A7%D8%AB-%D8%A7%D9%84%D8%A3%D9%85%D8%B1%D9%8A%D9%83%D9%8A%D8%A9-%D9%81%D9%8A-%D8%B5%D9%86%D8%B9-%D8%A7%D9%84%D8%B3%D9%8A%D8%A7%D8%B3%D8%A7%D8%AA-%D8%AA%D8%AC%D8%A7%D9%87-%D8%A7%D9%84%D8%AE%D9%84%D9%8A%D8%AC-%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A";
       els.enTitleInput.value = "";
       els.arTitleInput.value = "";
       updateClearButtons();
@@ -2692,7 +2693,7 @@
       const entries = state.generatedPackage.files.slice();
       entries.push({ path: "redirects.json", content: state.generatedPackage.registryJson });
       const zipBlob = createZipBlob(entries);
-      triggerDownload(zipBlob, "icss-redirect-bundle.zip", "application/zip");
+      triggerDownload(zipBlob, "short-link-bundle.zip", "application/zip");
       showToast(I18N[state.uiLang].toastExported);
     });
 

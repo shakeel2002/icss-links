@@ -1,4 +1,4 @@
-name: Deploy ICSS Smart Links to GitHub Pages
+name: Deploy Short Links to GitHub Pages
 
 on:
   push:

@@ -1,21 +1,21 @@
 {
   "schemaVersion": 1,
-  "organization": "International Center for Strategic Studies (ICSS)",
-  "customDomain": "https://go.icss.ae",
+  "organization": "Short Link",
+  "customDomain": "https://short.link",
   "links": [
     {
       "slug": "gulf-policy",
       "lang": "en",
-      "target": "https://icss.ae/digital-media/view/the-role-of-american-institutions-and-research-centers-in-policymaking-regarding-the-arabian-gulf",
+      "target": "https://example.com/articles/the-role-of-american-institutions-and-research-centers-in-policymaking-regarding-the-arabian-gulf",
       "title": "The Role of American Institutions and Research Centers in Policymaking Regarding the Arabian Gulf",
-      "description": "ICSS Digital Media publication on U.S. institutions and policymaking regarding the Arabian Gulf."
+      "description": "Sample English short link redirect page."
     },
     {
       "slug": "سياسة-الخليج",
       "lang": "ar",
-      "target": "https://icss.ae/",
-      "title": "سياسة الخليج — المركز الدولي للدراسات الاستراتيجية",
-      "description": "نموذج رابط مختصر عربي — يمكن استبدال رابط الوجهة برابط المقال العربي الفعلي عبر أداة التوليد."
+      "target": "https://example.com/",
+      "title": "سياسة الخليج — الرابط المختصر",
+      "description": "نموذج رابط مختصر عربي — استبدل رابط الوجهة برابط المقال الفعلي عبر أداة التوليد."
     }
   ]
 }
